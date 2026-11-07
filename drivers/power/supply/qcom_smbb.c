@@ -420,6 +420,8 @@ static irqreturn_t smbb_bat_temp_handler(int irq, void *_data)
 		chg->status &= ~STATUS_BAT_OK;
 		if (val & TEMP_STATUS_HOT)
 			chg->status |= STATUS_BAT_HOT;
+		else
+			chg->status &= ~STATUS_BAT_HOT;
 	}
 	mutex_unlock(&chg->statlock);
 
